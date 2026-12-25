@@ -21,7 +21,13 @@ https://cdn.jsdelivr.net/gh/cfen24713-debug/clash-merged-subscription@main/clash
 - [chengaopan/AutoMergePublicNodes](https://github.com/chengaopan/AutoMergePublicNodes) 的 `list.meta.yml`
 - [such757/freeip](https://github.com/such757/freeip) 的 `output/clash.yaml`（含家宽/住宅 IP 节点）
 
-合并时按「协议 + 服务器 + 端口 + 凭据」去重，节点名前缀 `[A]` = AutoMerge 来源，`[F]` = freeip 来源，`🏠` = 住宅/家宽 IP。分组包含延迟最低（自动测速）、自动选择（故障转移）、家宽节点、地区分组和手动选择；分流规则沿用 AutoMerge 的规则集（广告拦截、国内直连等），另加了台湾本地直连。
+合并时按「协议 + 服务器 + 端口 + 凭据」去重，节点名前缀 `[A]` = AutoMerge 来源，`[F]` = freeip 来源，`🏠` = 住宅/家宽 IP。分组包含延迟最低（自动测速）、自动选择（故障转移）、家宽节点、地区分组和手动选择；分流规则沿用 AutoMerge 的规则集（广告拦截、国内直连等）。
+
+## AI 分流
+
+配置顶部有四个 AI 专用手动组：`🤖 AI-Claude`、`🤖 AI-OpenAI`、`🤖 AI-Gemini`、`🤖 AI-DevTools`（Cursor / Windsurf / Perplexity / Copilot 等）。对应域名规则置于规则表最前面，候选节点只含美/日/新/台/英/德/韩等地区的非明文节点（家宽节点排最前，已排除香港/大陆/澳门），不会直连兜底。
+
+用法：在每个 AI 组里**手动固定一个测通的节点**长期用，不要选自动测速组——AI 服务对频繁切 IP 敏感，容易掉登录态或触发风控。Claude 风控最严，建议单独固定最干净的出口。域名清单改编自 [sajabahvly/mihomo-ai-rules](https://github.com/sajabahvly/mihomo-ai-rules)（MIT），已删减过宽条目，规则内嵌在 `merge_clash.py` 里生成，不依赖第三方仓库更新。
 
 ## 注意
 
