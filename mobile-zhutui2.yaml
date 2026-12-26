@@ -1,0 +1,194 @@
+# 手机版·主推2（公开节点精简）· 生成于 2026-12-26 · 19 节点
+# 源自公开节点仓库的静态精简快照，未经信任验证，勿用于登录银行、邮箱等敏感账号。失效后需重新生成。
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+profile:
+  store-selected: true
+  store-fake-ip: true
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - localhost.ptlogin2.qq.com
+  nameserver:
+  - https://dns.alidns.com/dns-query
+  - 223.5.5.5
+  - 119.29.29.29
+proxies:
+- port: 8443
+  server: 66.42.49.247
+  skip-cert-verify: true
+  sni: 66.42.49.247
+  tls: true
+  type: http
+  name: 🇸🇬 新加坡 01 · 3-6MB/s
+- port: 443
+  server: 154.26.138.78
+  skip-cert-verify: true
+  sni: 154.26.138.78
+  tls: true
+  type: http
+  name: 🇸🇬 新加坡 02 · 1-3MB/s
+- server: 154.26.138.216
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 🇸🇬 新加坡 03 · 1-3MB/s
+- port: 443
+  server: 154.26.139.23
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 🇸🇬 新加坡 04 · <1MB/s
+- server: 154.26.139.29
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 🇸🇬 新加坡 05 · 1-3MB/s
+- port: 443
+  server: 154.26.138.233
+  skip-cert-verify: true
+  sni: 154.26.138.233
+  tls: true
+  type: http
+  name: 🇸🇬 新加坡 06 · 1-3MB/s
+- server: 154.26.138.244
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 🇸🇬 新加坡 07 · 1-3MB/s
+- port: 443
+  server: 154.26.139.14
+  skip-cert-verify: true
+  sni: 154.26.139.14
+  tls: true
+  type: http
+  name: 🇸🇬 新加坡 08 · 1-3MB/s
+- port: 443
+  server: 154.26.138.236
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 🇸🇬 新加坡 09 · 1-3MB/s
+- server: 154.26.138.246
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 🇸🇬 新加坡 10 · 1-3MB/s
+- server: 194.233.73.140
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 🇸🇬 新加坡 11 · <1MB/s
+- server: 154.26.138.229
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 🇸🇬 新加坡 12 · 1-3MB/s
+- port: 443
+  server: 154.26.139.24
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 🇸🇬 新加坡 13 · 1-3MB/s
+- port: 443
+  server: 154.26.138.249
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 🇸🇬 新加坡 14 · 1-3MB/s
+- port: 443
+  server: 185.250.38.135
+  skip-cert-verify: true
+  sni: 185.250.38.135
+  tls: true
+  type: http
+  name: 🇸🇬 新加坡 15 · <1MB/s
+- server: 154.26.138.241
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 🇸🇬 新加坡 16 · 1-3MB/s
+- server: 154.26.138.166
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 🇸🇬 新加坡 17 · 1-3MB/s
+- port: 443
+  server: 154.26.139.7
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 🇸🇬 新加坡 18 · <1MB/s
+- server: 154.26.138.157
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 🇸🇬 新加坡 19 · 1-3MB/s
+proxy-groups:
+- name: 🚀 节点选择
+  type: select
+  proxies:
+  - 🔰 延迟最低
+  - 🎯 手动选择
+  - DIRECT
+- name: 🔰 延迟最低
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  proxies: &id001
+  - 🇸🇬 新加坡 01 · 3-6MB/s
+  - 🇸🇬 新加坡 02 · 1-3MB/s
+  - 🇸🇬 新加坡 03 · 1-3MB/s
+  - 🇸🇬 新加坡 04 · <1MB/s
+  - 🇸🇬 新加坡 05 · 1-3MB/s
+  - 🇸🇬 新加坡 06 · 1-3MB/s
+  - 🇸🇬 新加坡 07 · 1-3MB/s
+  - 🇸🇬 新加坡 08 · 1-3MB/s
+  - 🇸🇬 新加坡 09 · 1-3MB/s
+  - 🇸🇬 新加坡 10 · 1-3MB/s
+  - 🇸🇬 新加坡 11 · <1MB/s
+  - 🇸🇬 新加坡 12 · 1-3MB/s
+  - 🇸🇬 新加坡 13 · 1-3MB/s
+  - 🇸🇬 新加坡 14 · 1-3MB/s
+  - 🇸🇬 新加坡 15 · <1MB/s
+  - 🇸🇬 新加坡 16 · 1-3MB/s
+  - 🇸🇬 新加坡 17 · 1-3MB/s
+  - 🇸🇬 新加坡 18 · <1MB/s
+  - 🇸🇬 新加坡 19 · 1-3MB/s
+- name: 🎯 手动选择
+  type: select
+  proxies: *id001
+rules:
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- MATCH,🚀 节点选择
