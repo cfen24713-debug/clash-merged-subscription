@@ -188,6 +188,8 @@ def main():
         for raw in proxies:
             if not raw.get("server") or not raw.get("port") or not raw.get("type"):
                 continue
+            if raw.get("type") in RISKY_TYPES:  # plaintext http/socks5: drop entirely
+                continue
             p = copy.deepcopy(raw)
             key = cred_key(p)
             if key in merged and richness(merged[key][0]) >= richness(p):
